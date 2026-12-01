@@ -1,0 +1,54 @@
+import time
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+
+class AdminNotifier:
+    _queue = []
+
+    @classmethod
+    def queue_notification(cls, message):
+        """Adds a message to the notification queue."""
+        if message not in cls._queue:
+            cls._queue.append(message)
+            print(f"   📥 Queued Admin Notification: {message[:40]}...")
+
+    @classmethod
+    def process_notifications(cls, bot, admin_name="Nexus-prime"):
+        """Searches for the admin, sends all queued messages, and closes the chat."""
+        if not cls._queue:
+            return
+
+        print(f"   👑 Processing {len(cls._queue)} Admin Notifications to '{admin_name}'...")
+
+        try:
+            # 1. Use the robust search method from bot.py
+            success = bot.search_and_open_chat(admin_name)
+            if not success:
+                print(f"   ❌ Could not find admin chat: {admin_name}")
+                return
+
+            # Wait to ensure the input box of the chat is loaded
+            from config import Config
+            WebDriverWait(bot.driver, 5).until(
+                EC.presence_of_element_located((By.XPATH, Config.SELECTORS["INPUT_BOX"]))
+            )
+
+            # 4. Send all queued messages
+            for msg in cls._queue:
+                # We use send_msg directly. Typing time is 0.0 so it sends instantly.
+                bot.send_msg(f"🚨 *UDO SYSTEM ALERT* 🚨\n\n{msg}", typing_time=0.0)
+                time.sleep(1.0)
+
+            print("   ✅ Admin Notifications Sent Successfully.")
+
+        except Exception as e:
+            print(f"   ❌ Failed to send admin notification: {e}")
+        finally:
+            # 5. Always clear the queue to prevent infinite alert loops
+            cls._queue.clear()
+            # 6. Close the chat to reset the bot's state for the next scan
+            bot.close_chat()
+            time.sleep(0.5)

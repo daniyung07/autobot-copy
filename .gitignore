@@ -1,0 +1,38 @@
+# Secrets & local keys (NEVER commit)
+my_keys.py
+.env
+.env.*
+!.env.example
+dummy_enc_secret
+=ro
+
+# Local databases & personal memory/state
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+brain.json
+user_data.json
+my_personality.json
+*.xlsx
+*.xls
+
+# Browser profiles, chat logs, and media
+chrome-data/
+chats/
+chat_logs/
+downloads/
+bot_media/
+voice_bank/
+
+# Python / IDE / Tooling caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.idea/
+.pytest_cache/
+.vercel/
+*.log

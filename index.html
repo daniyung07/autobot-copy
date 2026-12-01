@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Udo Bot — Autobot Copy</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #047857;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --blue: #1d4ed8;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --accent-border: rgba(16, 185, 129, 0.35);
+      --blue: #60a5fa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 3rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      width: fit-content;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 44rem;
+      font-size: 0.95rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-top: 0.25rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .stat {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.9rem 1rem;
+    }
+
+    .stat-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    section {
+      scroll-margin-top: 4.5rem;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .card h3 {
+      font-size: 0.98rem;
+    }
+
+    .card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .cmd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .cmd-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.5rem;
+      border-radius: 0.4rem;
+      font-size: 0.82rem;
+    }
+
+    .cmd-desc {
+      color: var(--muted);
+      font-size: 0.84rem;
+      flex: 1 1 220px;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 0.55rem 0.8rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.875rem;
+      margin-bottom: 0.9rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      overflow: hidden;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .steps {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      font-size: 0.88rem;
+    }
+
+    footer {
+      max-width: 980px;
+      margin: 2.5rem auto 0;
+      padding: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .toast {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.55rem 0.9rem;
+      border-radius: 0.55rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Udo Bot &middot; Autobot Copy</span>
+      </div>
+      <nav aria-label="Page sections">
+        <a href="#features">Features</a>
+        <a href="#commands">Commands</a>
+        <a href="#modules">Modules</a>
+        <a href="#quickstart">Quick Start</a>
+        <button type="button" class="btn" id="themeBtn">Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="pill">Open Access &middot; No Login Needed</span>
+      <h1>Udo WhatsApp Assistant</h1>
+      <p>
+        Local stealth WhatsApp Web automation powered by Gemini multi-model failover, SQLite long-term memory,
+        zero-cost local OCR/PDF parsing, VIP manual hold, and human-paced replies.
+      </p>
+      <div class="hero-actions">
+        <a href="#quickstart" class="btn btn-primary" style="text-decoration:none;">How to Run</a>
+        <a href="#commands" class="btn" style="text-decoration:none;">View Commands</a>
+        <a href="#modules" class="btn" style="text-decoration:none;">Browse Modules</a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-val">Selenium</div>
+          <div class="stat-lbl">undetected-chromedriver</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">85 WPM</div>
+          <div class="stat-lbl">Human-paced typing</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">SQLite WAL</div>
+          <div class="stat-lbl">udo_brain.db memory</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">Local OCR</div>
+          <div class="stat-lbl">Zero-token doc/image read</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Core Features</h2>
+      <p class="sub">Everything running inside the <code>autobot - Copy</code> folder.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">dm_logic.py</span>
+          <h3>Smart Direct Messages</h3>
+          <p>Collapses multi-message bursts into one prompt, holds VIP &amp; eFootball match codes unread, and alerts admin.</p>
+        </div>
+        <div class="card">
+          <span class="tag">group_logic.py</span>
+          <h3>Group Chat Pipeline</h3>
+          <p>Monitors whitelisted groups, responds to mentions/quotes or dice-roll triggers, and compiles 150+ word replies into PDFs.</p>
+        </div>
+        <div class="card">
+          <span class="tag">brain.py</span>
+          <h3>Multi-Model Gemini Core</h3>
+          <p>Dynamic failover across Gemini models using your persona, chat history, contacts, schedule, and course knowledge.</p>
+        </div>
+        <div class="card">
+          <span class="tag">media_extractor.py</span>
+          <h3>Zero-Cost OCR &amp; Docs</h3>
+          <p>Reads images locally via Windows OCR and parses PDFs/DOCX locally before calling cloud APIs.</p>
+        </div>
+        <div class="card">
+          <span class="tag">bot.py</span>
+          <h3>4-Tier Mark-as-Unread</h3>
+          <p>Holds important chats unread using shortcut, context menu, JS fallback, and state verification.</p>
+        </div>
+        <div class="card">
+          <span class="tag">admin_notifier.py</span>
+          <h3>Async Admin Alerts</h3>
+          <p>Queues urgent alerts and forwards messages to admin during soft-sleep mode without blocking replies.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="commands">
+      <h2>Admin Commands &amp; Hotkeys</h2>
+      <p class="sub">Send these commands from the admin chat or press the hotkeys while running locally.</p>
+      <div class="cmd-list">
+        <div class="cmd-row">
+          <code>udo stop running</code>
+          <span class="cmd-desc">Put bot in soft-sleep mode (keeps monitoring and forwards alerts to admin).</span>
+          <button type="button" class="btn" onclick="copyText('udo stop running')">Copy</button>
+        </div>
+        <div class="cmd-row">
+          <code>udo wake up</code>
+          <span class="cmd-desc">Resume normal autonomous DM and group replies.</span>
+          <button type="button" class="btn" onclick="copyText('udo wake up')">Copy</button>
+        </div>
+        <div class="cmd-row">
+          <code>udo i dey &lt;location&gt;</code>
+          <span class="cmd-desc">Update your current real-world location saved in the database.</span>
+          <button type="button" class="btn" onclick="copyText('udo i dey hostel')">Copy</button>
+        </div>
+        <div class="cmd-row">
+          <code>Ctrl + Shift + P</code>
+          <span class="cmd-desc">Local keyboard shortcut to hard-pause or resume the polling loop.</span>
+          <span class="tag">Hotkey</span>
+        </div>
+        <div class="cmd-row">
+          <code>Ctrl + Shift + Q</code>
+          <span class="cmd-desc">Local keyboard shortcut to cleanly stop the bot process.</span>
+          <span class="tag">Hotkey</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules">
+      <h2>Project Modules</h2>
+      <p class="sub">Quick filterable map of the main files in <code>autobot - Copy</code>.</p>
+      <input
+        type="search"
+        id="moduleFilter"
+        class="search-input"
+        placeholder="Filter modules (e.g. brain, ocr, pdf, group)..."
+        aria-label="Filter modules"
+      />
+      <table>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody id="moduleRows">
+          <tr><td><code>main.py</code></td><td>Main polling loop, startup sync window, burst collapser, and hotkey listener.</td></tr>
+          <tr><td><code>bot.py</code></td><td>WhatsApp Web controller: opening chats, clipboard paste send, voice notes, and mark-as-unread.</td></tr>
+          <tr><td><code>bot_scanner.py</code></td><td>Single-trip DOM bubble scraper and unread badge scanner.</td></tr>
+          <tr><td><code>bot_setup.py</code></td><td>Stealth Chrome launcher with persistent <code>chrome-data/</code> profile.</td></tr>
+          <tr><td><code>brain.py</code></td><td>Gemini API rotator, prompt builder, memory synthesis, and event extraction.</td></tr>
+          <tr><td><code>dm_logic.py</code></td><td>Direct message router, VIP manual hold, and eFootball match code detection.</td></tr>
+          <tr><td><code>group_logic.py</code></td><td>Whitelisted group filter, mention detection, and long-reply PDF generation.</td></tr>
+          <tr><td><code>database.py</code></td><td>SQLite WAL database layer (<code>udo_brain.db</code>) for history, facts, and schedules.</td></tr>
+          <tr><td><code>media_extractor.py</code></td><td>Local OCR and document text extraction (PDF/DOCX/images).</td></tr>
+          <tr><td><code>pdf_generator.py</code></td><td>Compiles long technical replies (150+ words) into clean PDF attachments.</td></tr>
+          <tr><td><code>personalities.py</code></td><td>Dynamic persona rules and tone switcher (English &amp; Pidgin).</td></tr>
+          <tr><td><code>config.py</code></td><td>Central configuration, typing speed, course codes, target groups, and XPath selectors.</td></tr>
+          <tr><td><code>start_udo.bat</code></td><td>One-click Windows launcher for the bot.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quick Start</h2>
+      <p class="sub">Run directly from your local Windows folder — no login screen required for this page.</p>
+      <div class="steps">
+        <div><strong>1. One-click launch:</strong> Double-click <code>start_udo.bat</code> inside <code>d:\PycharmProjects\autobot - Copy</code>.</div>
+        <div><strong>2. Or via terminal:</strong> Run <code>python main.py</code> in the workspace folder.</div>
+        <div><strong>3. WhatsApp Web session:</strong> Chrome reuses your saved <code>chrome-data/</code> session automatically (scan QR only on first run).</div>
+        <div><strong>4. Safe startup sync:</strong> Wait for the 20-second startup sync window to log existing unread chats without spamming old messages.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Udo Bot &middot; autobot - Copy</span>
+    <span>Static local page &middot; Zero login</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
+
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    const toast = document.getElementById("toast");
+    const filterInput = document.getElementById("moduleFilter");
+    const rows = Array.from(document.querySelectorAll("#moduleRows tr"));
+
+    if (localStorage.getItem("udo_basic_theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.textContent = "Light Mode";
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark");
+      themeBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+      localStorage.setItem("udo_basic_theme", isDark ? "dark" : "light");
+    });
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      toast.textContent = "Copied: " + text;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    filterInput.addEventListener("input", () => {
+      const q = filterInput.value.trim().toLowerCase();
+      rows.forEach((row) => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
